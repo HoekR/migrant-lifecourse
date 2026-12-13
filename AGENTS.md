@@ -1,7 +1,7 @@
 # Agent instructions — migrant-lifecourse
 
 Convert lifecourse spreadsheets into per-person timeline HTML pages for the
-Dutch–Australian migration exhibition. Read **`PLAN.md`**, **`docs/DATA.md`**, and
+Dutch–Australian migration exhibition. Read **`PLAN.md`**, **`docs/DATA.md`**, **`docs/PIPELINE.md`**, and
 **`data_manifest.toml`** before pipeline work.
 
 ## Data paths (strict)
