@@ -33,10 +33,13 @@ workbook and names index from the manifest, writes a provenance-tracked
 ├── migrant_lifecourse/          # pipeline package (Sheet2Timeline, templates, build_site)
 ├── scripts/make_site.py         # manifest-driven build entrypoint
 ├── docs/DATA.md                 # tiers, phases, datasets
+├── docs/PIPELINE.md             # workbook → JSONL → HTML pipeline
 ├── tests/                       # data_io tests
 ├── data/                        # source workbook + names index
 ├── personen/                    # rendered timeline pages
 └── national_archives/           # NAA RecordSearch scraper notebooks
 ```
 
-See [docs/DATA.md](docs/DATA.md) for the data model and [PLAN.md](PLAN.md) for status.
+See [docs/DATA.md](docs/DATA.md) for the data model, [docs/PIPELINE.md](docs/PIPELINE.md) for
+the build pipeline, [national_archives/README.md](national_archives/README.md) for NAA
+harvesting, and [PLAN.md](PLAN.md) for status.

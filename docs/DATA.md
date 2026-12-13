@@ -62,3 +62,17 @@ The dighum_template `llm_archivist` tools (`archive-inventory` / `archive-scan`)
 vendored here (no LLM archival need yet). If you migrate legacy exports without `data_io`
 sidecars, clone [llm_archivist](https://github.com/HoekR/llm_archivist) and follow
 `dighum_template/docs/NEW_REPO.md` §5. Do **not** run archivist tools on `data_io` outputs.
+
+## Troubleshooting
+
+| Symptom | Likely cause | Action |
+|---------|----------------|--------|
+| `timeline_events` shows **MISSING** in `data_io.check` | JSONL is created only by `uv run make-site` | Run `make-site` once, or ignore until first build |
+| `data_io.check` exits 1, tier **MISSING** | `data_manifest.toml` missing or wrong `root` | `cp data_manifest.toml.example data_manifest.toml`; run commands from repo root |
+| `TierUnavailableError` for `scratch` | `scratch/` directory does not exist | `mkdir scratch` or adjust `[tiers.scratch].root` |
+| `make-site` finds 0 people | Empty sheets or `names.json` keys do not match sheet titles | Align `data/names.json` values with Excel tab names exactly |
+| Person page missing family block | No `Birthday` rows with `relation` set | Add family rows in workbook or expect empty `<ul>` |
+| Scheme link not clickable | `event_type` not in `settings.schemes` | Add mapping in `migrant_lifecourse/settings.py` |
+| NAA thumbnail missing | `item_id_naa` empty or no 4–10 digit barcode | Populate from RecordSearch harvest; see `national_archives/README.md` |
+
+Pipeline behavior (columns → HTML) is documented in [PIPELINE.md](PIPELINE.md).
