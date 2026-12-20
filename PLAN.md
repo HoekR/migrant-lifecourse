@@ -28,6 +28,8 @@ uv run python -m data_io.check
 uv run make-site                                    # == uv run python scripts/make_site.py
 ```
 
+Workbook columns, HTML assembly, and NAA/YouTube links: [docs/PIPELINE.md](docs/PIPELINE.md).
+
 ## Phases
 
 ### Phase 1 — Explore
