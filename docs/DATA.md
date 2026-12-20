@@ -63,12 +63,31 @@ vendored here (no LLM archival need yet). If you migrate legacy exports without 
 sidecars, clone [llm_archivist](https://github.com/HoekR/llm_archivist) and follow
 `dighum_template/docs/NEW_REPO.md` §5. Do **not** run archivist tools on `data_io` outputs.
 
+## `data_io.check`
+
+`uv run python -m data_io.check` prints tier roots and every resolved dataset path with
+`ok` or `MISSING`. It exits **0** only when every listed path exists on disk.
+
+Before the first `uv run make-site`, `timeline_events` is normally **MISSING** and the
+command exits **1** even when inputs are fine. After a successful build, all four dataset
+rows should show `ok`.
+
+Use the command after editing `data_manifest.toml`, creating `scratch/`, or copying a
+machine-local manifest from the example file.
+
+## Testing
+
+`uv run pytest -q` exercises the vendored `data_io` package (manifest resolution, JSONL +
+`.meta.toml` provenance, Parquet sidecars) using temporary manifests in `tests/`. It does
+not run the lifecourse HTML build; use `uv run make-site` for an integration smoke test.
+
 ## Troubleshooting
 
 | Symptom | Likely cause | Action |
 |---------|----------------|--------|
 | `timeline_events` shows **MISSING** in `data_io.check` | JSONL is created only by `uv run make-site` | Run `make-site` once, or ignore until first build |
-| `data_io.check` exits 1, tier **MISSING** | `data_manifest.toml` missing or wrong `root` | `cp data_manifest.toml.example data_manifest.toml`; run commands from repo root |
+| `data_io.check` exits 1 but only `timeline_events` is **MISSING** | Normal before the first build (see above) | Run `make-site`, or accept exit 1 in CI until scratch JSONL exists |
+| `data_io.check` exits 1, tier or input **MISSING** | `data_manifest.toml` missing, wrong `root`, or workbook not present | `cp data_manifest.toml.example data_manifest.toml`; run commands from repo root |
 | `TierUnavailableError` for `scratch` | `scratch/` directory does not exist | `mkdir scratch` or adjust `[tiers.scratch].root` |
 | `make-site` finds 0 people | Empty sheets or `names.json` keys do not match sheet titles | Align `data/names.json` values with Excel tab names exactly |
 | Person page missing family block | No `Birthday` rows with `relation` set | Add family rows in workbook or expect empty `<ul>` |
