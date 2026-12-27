@@ -20,6 +20,17 @@ later needs large canonical or archival storage.
 4. `uv run python -m data_io.check`
 5. Add `[datasets.*]` entries before writing scripts that read/write data.
 
+## Manifest overrides
+
+Resolution order (`data_io.manifest.load_manifest_dict`):
+
+1. **`data_manifest.toml`** in the project root (or path from `DATA_MANIFEST`).
+2. **`data_manifest.local.toml`** beside it — deep-merged on top (typical use: redirect
+   `warm` / `cold` tier roots on a workstation).
+3. **`DATA_MANIFEST_OVERRIDE`** — deep-merged last (CI or one-off experiments).
+
+Re-run `uv run python -m data_io.check` after any override change.
+
 ## Datasets
 
 | Logical name | Tier | Phase | Path |

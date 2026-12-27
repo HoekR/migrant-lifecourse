@@ -38,14 +38,29 @@ flowchart LR
 ```
 
 1. **Load inputs** — `pd.ExcelFile(resolve("lifecourses_workbook"))` and
-   `readnames(resolve("person_names"))`. `names.json` maps a URL slug (e.g.
-   `frances_larder`) to the exact Excel sheet title.
+   `readnames(resolve("person_names"))`.
 2. **Per-person transform** — For each `(slug, sheet_name)`, `Sheet2Timeline` parses
    the sheet and produces HTML fragments.
 3. **Semi-structured export** — `flatten_events()` writes one JSON object per timeline
    row via `save_semi_structured(..., logical_name="timeline_events", ...)`.
 4. **Render** — `render_pages()` writes `{slug}.html` into `resolve("timeline_pages")`
    (default `personen/`).
+
+### `person_names` (`data/names.json`)
+
+The manifest dataset `person_names` is a JSON object: **keys** are URL-safe slugs (output
+filenames under `personen/`), **values** are the **exact** Excel sheet tab titles.
+
+```json
+{
+  "frances_larder": "Frances Larder (NL-AU)",
+  "johnny-young": "Johnny Young"
+}
+```
+
+A typo in the sheet title yields an empty sheet parse and that person is omitted from
+`build_frames()`. After adding a person in the workbook, append a matching entry here
+before re-running `uv run make-site`.
 
 ## Workbook schema (per sheet)
 
